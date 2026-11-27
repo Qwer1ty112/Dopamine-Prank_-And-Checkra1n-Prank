@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dopamine X</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif}
+body{background:#0b0c10;color:#fff;padding:16px;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.box{width:100%;max-width:400px;background:#15171e;border-radius:20px;padding:20px;border:1px solid #262936}
+.hdr{text-align:center;margin-bottom:16px}
+.hdr h1{font-size:26px;background:linear-gradient(90deg,#00f2fe,#4facfe);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hdr p{color:#8e92a4;font-size:13px;margin-top:4px}
+.info{background:#1c1f29;padding:10px 14px;border-radius:12px;font-size:13px;margin-bottom:14px;display:flex;justify-content:space-between;color:#a0a5b8}
+.log{background:#090a0d;border:1px solid #222530;border-radius:12px;height:210px;padding:10px;overflow-y:auto;font-family:monospace;font-size:12px;color:#30d158;line-height:1.45;margin-bottom:16px}
+.bar{height:6px;background:#222530;border-radius:4px;overflow:hidden;margin-bottom:16px}
+.fill{height:100%;width:0%;background:linear-gradient(90deg,#00f2fe,#4facfe);transition:width .3s}
+button{width:100%;padding:14px;border:none;border-radius:14px;font-size:16px;font-weight:700;background:linear-gradient(90deg,#00f2fe,#4facfe);color:#000}
+button:disabled{opacity:.5}
+.done{display:none;text-align:center;margin-top:12px}
+.apps{display:flex;gap:10px;margin-top:10px}
+.app{flex:1;background:#1c1f29;padding:10px;border-radius:12px;font-size:13px;font-weight:700;border:1px solid #303446}
+</style>
+</head>
+<body>
+<div class="box">
+<div class="hdr"><h1>Dopamine X</h1><p>Rootless Jailbreak • arm64e</p></div>
+<div class="info"><span>iPhone12,1 (A13)</span><span id="ios">iOS 18.4 Ready</span></div>
+<div class="log" id="lg">[*] Waiting for user trigger...<br></div>
+<div class="bar"><div class="fill" id="fl"></div></div>
+<button id="btn" onclick="go()">Jailbreak</button>
+<div class="done" id="dn">
+<div style="color:#30d158;font-weight:700">✅ Jailbreak Succeeded!</div>
+<div class="apps"><div class="app" onclick="alert('Sileo Package Manager v2.5.1\nRepos: Havoc, Chariz, ElleKit')">📦 Sileo</div><div class="app" onclick="alert('Zebra v1.1.36\nRootless bootstrap active!')">🦓 Zebra</div></div>
+</div>
+</div>
+<script>
+const L=[
+"[*] Exploiting kernel via kfd (weightBufs)...",
+"[+] Found kernel base: 0xfffffff007004000",
+"[+] Bypassing PPL & PAC protections...",
+"[*] Patching AMFI & trustcache...",
+"[*] Mounting rootless /var/jb...",
+"[*] Extracting bootstrap.tar.zst...",
+"[*] Installing ElleKit tweak injection...",
+"[*] Triggering Userspace Reboot...",
+"[+] Done! Welcome to Dopamine X."
+];
+let i=0;
+function go(){
+let b=document.getElementById("btn"),lg=document.getElementById("lg"),fl=document.getElementById("fl");
+b.disabled=true;b.innerText="Jailbreaking...";lg.innerHTML="";
+let t=setInterval(()=>{
+if(i<L.length){
+lg.innerHTML+=L.at(i)+"<br>";lg.scrollTop=lg.scrollHeight;
+i++;fl.style.width=(i/L.length*100)+"%";
+}else{
+clearInterval(t);b.style.display="none";document.getElementById("dn").style.display="block";
+}
+},550);
+}
+</script>
+</body>
+</html>
