@@ -1,22 +1,33 @@
-<div class="log" id="lg1"># checkra1n mobile loader ready<br></div>
-<div class="bar"><div class="fill" id="fl1" style="background:#fff"></div></div>
-<button class="btn cr" id="b1" onclick="go1()">Start DFU</button>
-<div class="done" id="d1b">
-<button onclick="op('💧 Loader','Bootstrap & Substrate installed!')">💧 Loader</button>
-<button onclick="op('📦 Cydia v1.1.36','Welcome to Cydia!')">📦 Cydia</button>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JB Hub</title>
+<style>
+body{background:#0b0c10;color:#fff;font-family:sans-serif;padding:15px}
+.box{max-width:380px;margin:auto;background:#161821;border-radius:16px;padding:16px;border:1px solid #333}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:10px;border-radius:10px;border:none;font-weight:700;background:#262936;color:#fff}
+.tabs .on{background:#00f2fe;color:#000}
+.log{background:#000;color:#30d158;font-family:monospace;font-size:12px;height:160px;padding:10px;border-radius:10px;overflow-y:auto;margin:12px 0}
+.go{width:100%;padding:13px;border:none;border-radius:12px;font-weight:700;font-size:15px;background:#30d158;color:#000}
+.res{display:none;gap:8px;margin-top:10px}
+.res button{flex:1;padding:10px;border-radius:10px;border:1px solid #444;background:#222;color:#fff;font-weight:700}
+</style>
+</head>
+<body>
+<div class="box">
+<div class="tabs"><button id="t0" class="on" onclick="sw(0)">Dopamine X</button><button id="t1" onclick="sw(1)">checkra1n</button></div>
+<h2 id="tit">Dopamine X</h2>
+<div class="log" id="lg">Ready...</div>
+<button class="go" id="bt" onclick="run()">Jailbreak</button>
+<div class="res" id="rs"><button onclick="lg.innerHTML+='<br>Sileo opened!'">Sileo</button><button onclick="lg.innerHTML+='<br>Zebra opened!'">Zebra</button></div>
 </div>
-</div>
-</div>
-<div class="pop" id="pp"><div class="card"><h3 id="pt"></h3><p id="pb"></p><button class="btn" onclick="document.getElementById('pp').style.display='none'">OK</button></div></div>
 <script>
-const L0=["[*] Exploiting kernel via kfd...","[+] Kernel base: 0xfffffff007004000","[+] Bypassing PPL & PAC...","[*] Mounting /var/jb...","[*] Installing ElleKit...","[*] Userspace Reboot...","[+] Welcome to Dopamine X!"];
-const L1=["[*] Exploiting BootROM (checkm8)...","[+] Heap feng-shui OK!","[*] Uploading PongoOS...","[*] Booting verbose (-v)...","[*] Mounting rootfs R/W...","[+] All Done! checkra1n active."];
-function op(t,b){document.getElementById("pt").innerText=t;document.getElementById("pb").innerText=b;document.getElementById("pp").style.display="flex";}
-function sw(n){document.getElementById("v0").style.display=n?"none":"block";document.getElementById("v1").style.display=n?"block":"none";document.getElementById("t1").className=n?"tab":"tab act";document.getElementById("t2").className=n?"tab act":"tab";}
-function go0(){let i=0,b=document.getElementById("b0"),lg=document.getElementById("lg0");b.disabled=true;lg.innerHTML="";let t=setInterval(()=>{if(i<L0.length){lg.innerHTML+=L0.at(i)+"<br>";i++;document.getElementById("fl0").style.width=(i/L0.length*100)+"%";}else{clearInterval(t);b.style.display="none";document.getElementById("d0").style.display="flex";}},450);}
-function go1(){document.getElementById("b1").style.display="none";document.getElementById("df").style.display="flex";}
-function d1(){document.getElementById("df1").disabled=true;document.getElementById("df2").disabled=false;}
-function d2(){let i=0,lg=document.getElementById("lg1");document.getElementById("df").style.display="none";lg.innerHTML="[+] DFU confirmed!<br>";let t=setInterval(()=>{if(i<L1.length){lg.innerHTML+=L1.at(i)+"<br>";i++;document.getElementById("fl1").style.width=(i/L1.length*100)+"%";}else{clearInterval(t);document.getElementById("d1b").style.display="flex";}},450);}
+let m=0;
+function sw(n){m=n;t0.className=n?"":"on";t1.className=n?"on":"";tit.innerText=n?"checkra1n 0.1337":"Dopamine X";lg.innerText="Ready...";bt.style.display="block";rs.style.display="none";}
+function run(){bt.style.display="none";lg.innerHTML=m?"[*] checkm8 DFU...":"[*] kfd exploit...";setTimeout(()=>lg.innerHTML+="<br>[+] Patching kernel...",600);setTimeout(()=>{lg.innerHTML+="<br>[+] Done!";rs.style.display="flex";},1200);}
 </script>
 </body>
-</html>
+  </html>
